@@ -1,0 +1,262 @@
+/* Colours come from the pharmacy counter: bottle green and pill-bottle amber. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f6f9f7, #0e1f19);
+  --ink: light-dark(#14251e, #e6efea);
+  --soft: light-dark(#4b6057, #a3b8ae);
+  --line: light-dark(#cfdcd5, #29453a);
+  --green: light-dark(#17573f, #7fcba9);
+  --amber: #e88a2e;
+  --panel: light-dark(#12392c, #173c2f);
+  --on-panel: #eaf3ee;
+  --body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--body);
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--body);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h2 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.375rem;
+  font-weight: 650;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+section.wrap {
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+/* Header and introduction */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 1.75rem;
+}
+
+.top h1 {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  padding-block: 0.5rem;
+}
+
+.intro p {
+  max-width: 24ch;
+  font: 600 clamp(2.125rem, 1.2rem + 4.4vw, 4.5rem) / 1.08 var(--body);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* First web app */
+.first-app {
+  padding-block: clamp(4rem, 9vw, 7rem);
+  background: var(--panel);
+  color: var(--on-panel);
+}
+
+.first-app a {
+  color: inherit;
+}
+
+.first-app figure {
+  margin-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+figcaption {
+  margin-top: 0.75rem;
+}
+
+.columns {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+}
+
+@media (min-width: 56rem) {
+  .columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* RxPost */
+.prose {
+  display: grid;
+  gap: 1rem;
+  max-width: 62ch;
+  margin-top: 1.75rem;
+}
+
+.versions {
+  margin-top: 3.5rem;
+  list-style: none;
+}
+
+.versions li {
+  display: grid;
+  gap: 1rem 2.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.versions p {
+  max-width: 62ch;
+  margin-top: 0.75rem;
+}
+
+.capsule {
+  justify-self: start;
+  align-self: start;
+  padding: 0.3rem 1.1rem;
+  border-radius: 99rem;
+  background: linear-gradient(90deg, var(--amber) 50%, #f3e3cf 50%);
+  color: #14251e;
+  font: 700 1.125rem/1.4 var(--body);
+}
+
+@media (min-width: 48rem) {
+  .versions li {
+    grid-template-columns: 9rem 1fr;
+  }
+}
+
+.milestones-title {
+  margin-top: 2.5rem;
+}
+
+.milestones {
+  margin-top: 1rem;
+}
+
+.milestones div {
+  display: grid;
+  gap: 0 2.5rem;
+  padding-block: 0.75rem;
+}
+
+.milestones dt {
+  color: var(--soft);
+}
+
+.milestones dd {
+  max-width: 62ch;
+}
+
+@media (min-width: 48rem) {
+  .milestones div {
+    grid-template-columns: 9rem 1fr;
+  }
+}
+
+/* Projects */
+#projects {
+  padding-top: 0;
+}
+
+.projects {
+  display: grid;
+  gap: 2.5rem 4rem;
+  margin-top: 2.5rem;
+  list-style: none;
+}
+
+.projects p {
+  max-width: 52ch;
+  margin-block: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .projects {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Contact */
+footer {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+.email {
+  margin-top: 1.25rem;
+  font-size: clamp(1.25rem, 1rem + 1.4vw, 1.75rem);
+}
+
+.elsewhere {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}

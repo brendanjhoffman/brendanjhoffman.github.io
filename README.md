@@ -13,3 +13,9 @@ Brendan Hoffman's personal site: one static page built with [Astro](https://astr
 | `npm start` | Runs the site locally with live reload |
 | `npm run build` | Builds the site to `build/` |
 | `npm run preview` | Serves the built site locally |
+
+## Publishing
+
+Every push to `main` builds and publishes the site to GitHub Pages through
+`.github/workflows/site.yml`. In the repository's Pages settings, the source
+must be set to "GitHub Actions".

@@ -1,0 +1,216 @@
+---
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "../styles/global.css";
+import PatientDots from "../components/PatientDots.astro";
+
+const description =
+  "Brendan Hoffman is Head of Engineering at RxPost, where he helps independent pharmacies waste less medication and find what their patients need.";
+
+const versions = [
+  {
+    year: "2020",
+    title: "The first version",
+    text: [
+      "I started with RxPost as a student, a year before the company was officially founded. For our UC Irvine capstone, six of us designed and built a web app for the pharmacy marketplace from scratch and deployed it on Amazon Web Services, with RxPost founder Amantha Bagdon as our sponsor.",
+      "I recommended the LAMP stack, which I knew from building the patient record app, then built the database and wrote the PHP API routes.",
+    ],
+  },
+  {
+    year: "2022",
+    title: "The second version",
+    text: [
+      "Over time I became the last of the original student team still at RxPost. We brought in a small contract team to build the next version, and I finished it myself. It left lots of room for improvement, so we started again.",
+    ],
+  },
+  {
+    year: "2023",
+    title: "The third version",
+    text: [
+      "I went back to UC Irvine, this time as the sponsor and project manager, and led a team of six graduate students who built it.",
+      "It’s the proudest moment of my career. I got to come back to the program I started in, watch the students grow, and see the product do what we’d wanted it to do.",
+    ],
+  },
+  {
+    year: "2026",
+    title: "Today’s version",
+    text: [
+      "We launched the version of RxPost that pharmacies use now. As AI tooling and the company’s needs grew, I stepped away from writing code and left it to a small team I trust deeply. These days my job is managing, and I do miss the code a little.",
+    ],
+  },
+];
+
+const milestones = [
+  { date: "2021", text: "RxPost is officially founded by Amantha Bagdon." },
+  {
+    date: "October 2025",
+    text: "RxPost wins the PitchLive LA competition and its $50,000 prize.",
+  },
+  {
+    date: "December 2025",
+    text: "The Los Angeles Business Journal profiles the company, reporting roughly 700 pharmacies in 16 states.",
+    href: "https://labusinessjournal.com/healthcare/rxpost-develops-web-marketplace/",
+    link: "Read the profile",
+  },
+];
+
+const projects = [
+  {
+    name: "Budgeting app",
+    text: "A personal budgeting web app I built with Claude, just for fun. It has charts, budgets, and spreadsheet import and export, and it keeps its data in your browser.",
+    href: "https://budget.brendanjhoffman.com",
+    link: "Open the app",
+  },
+  {
+    name: "Homelab",
+    text: "An always-on machine at home that hosts game servers, and my place to experiment with running AI on hardware I own. I’m building a “second brain” of plain text notes that any AI tool can share, and gradually moving routine work from the cloud to a model running at home.",
+  },
+  {
+    name: "Dorgeshkaant Bingo",
+    text: "A bingo site for my Old School RuneScape clan. Three teams raced to complete a board of in-game challenges, with weekly tiles added along the way. Built with Next.js and TypeScript.",
+  },
+  {
+    name: "TrainStewardBot",
+    text: "A Reddit bot for the Monster Train community. Write a card’s name in double brackets in a comment, and it replies with that card’s details, collected from the game’s wiki. Built in Python.",
+    href: "https://github.com/brendanjhoffman/TrainStewardBot",
+    link: "See the code",
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brendan Hoffman</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="Brendan Hoffman" />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <h1>Brendan Hoffman</h1>
+      <nav aria-label="Sections">
+        <a href="#rxpost">RxPost</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="wrap intro">
+        <p>
+          I’m Head of Engineering at RxPost, where we help independent pharmacies
+          waste less medication and find what their patients need.
+        </p>
+      </section>
+
+      <section class="first-app" aria-labelledby="first-app">
+        <div class="wrap">
+          <h2 id="first-app">My first web app kept the records of 6,890 patients</h2>
+          <figure>
+            <PatientDots />
+            <figcaption>One dot for each patient.</figcaption>
+          </figure>
+          <div class="columns">
+            <p>
+              In 2019, while I was a student at UC Irvine, a friend asked if I could
+              build a better way to record patient data for the{" "}
+              <a href="https://www.pmsnc.org/missions">Philippine Medical Society of Northern California</a>,
+              a nonprofit that runs medical missions in the Philippines. I said yes and
+              spent about half a year on it, writing raw HTML and PHP in Notepad.
+            </p>
+            <p>
+              In January 2020, the team used it for a five-day mission in Bacoor,
+              Cavite. Each patient got an ID number, so staff could look up their file and
+              add diagnosis codes and comments as they went.
+            </p>
+            <p>
+              Weeks later, I started the capstone that became RxPost, and this app was
+              the reason I had a stack to recommend.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="rxpost" aria-labelledby="rxpost-title">
+        <h2 id="rxpost-title">I’ve worked on every version of RxPost</h2>
+        <div class="prose">
+          <p>
+            Pharmacies often end up with medication they can’t use: a prescription is
+            never picked up, or a patient changes treatment.{" "}
+            <a href="https://www.rx-post.com">RxPost</a> gives independent
+            pharmacies a marketplace to buy and sell that surplus, along with software
+            to manage their inventory. More than 1,400 independent pharmacies are on the
+            network.
+          </p>
+          <p>
+            I’ve been there from a student project to the product pharmacies use today.
+            My title has changed a few times along the way.
+          </p>
+        </div>
+
+        <ol class="versions">
+          {
+            versions.map(({ year, title, text }) => (
+              <li>
+                <span class="capsule">{year}</span>
+                <div>
+                  <h3>{title}</h3>
+                  {text.map((paragraph) => (
+                    <p>{paragraph}</p>
+                  ))}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <h3 class="milestones-title">Company milestones</h3>
+        <dl class="milestones">
+          {
+            milestones.map(({ date, text, href, link }) => (
+              <div>
+                <dt>{date}</dt>
+                <dd>
+                  {text} {href && <a href={href}>{link}</a>}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="wrap" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Things I make for fun</h2>
+        <ul class="projects">
+          {
+            projects.map(({ name, text, href, link }) => (
+              <li>
+                <h3>{name}</h3>
+                <p>{text}</p>
+                {href && <a href={href}>{link}</a>}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Say hello</h2>
+        <p class="email"><a href="mailto:brendan@rx-post.com">brendan@rx-post.com</a></p>
+        <p class="elsewhere">
+          <a href="https://www.linkedin.com/in/brendan-hoffman-b30a0227a/">LinkedIn</a>
+          <a href="https://github.com/brendanjhoffman">GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

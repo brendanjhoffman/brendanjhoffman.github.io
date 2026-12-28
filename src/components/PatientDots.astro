@@ -1,0 +1,42 @@
+---
+// One dot per patient. Both grids hold exactly 6,890 dots:
+// 130 x 53 on wide screens, 65 x 106 on narrow ones.
+const grids = [
+  { name: "wide", columns: 130, rows: 53 },
+  { name: "narrow", columns: 65, rows: 106 },
+];
+---
+
+{
+  grids.map(({ name, columns, rows }) => (
+    <svg class={`dots ${name}`} viewBox={`0 0 ${columns} ${rows}`} aria-hidden="true">
+      <pattern id={`dot-${name}`} width="1" height="1" patternUnits="userSpaceOnUse">
+        <circle cx="0.5" cy="0.5" r="0.31" fill="currentColor" />
+      </pattern>
+      <rect width={columns} height={rows} fill={`url(#dot-${name})`} />
+    </svg>
+  ))
+}
+
+<style>
+  .dots {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--amber);
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  @media (max-width: 40rem) {
+    .wide {
+      display: none;
+    }
+
+    .narrow {
+      display: block;
+    }
+  }
+</style>
